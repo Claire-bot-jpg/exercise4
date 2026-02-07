@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryanair Board Strategic Analysis - Q3 FY26</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --ryanair-blue: #073590;
+            --ryanair-gold: #f1c933;
+            --pos: #27ae60;
+            --neg: #e74c3c;
+            --bg: #f8f9fa;
+        }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        
+        /* Header */
+        header { border-bottom: 5px solid var(--ryanair-gold); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+        header h1 { color: var(--ryanair-blue); margin: 0; font-size: 32px; text-transform: uppercase; }
+        .lens-badge { background: var(--ryanair-blue); color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+        /* Summary Box */
+        .exec-summary { background: #eef2f7; padding: 25px; border-radius: 8px; margin-bottom: 30px; border-left: 8px solid var(--ryanair-blue); }
+        .exec-summary h2 { margin-top: 0; color: var(--ryanair-blue); font-size: 20px; }
+
+        /* KPI Grid */
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+        .kpi-card { background: white; border: 1px solid #dee2e6; padding: 20px; border-radius: 10px; text-align: center; }
+        .kpi-label { font-size: 12px; color: #6c757d; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; }
+        .kpi-value { font-size: 26px; font-weight: 800; color: var(--ryanair-blue); }
+        .kpi-trend { font-size: 14px; font-weight: bold; margin-top: 5px; }
+
+        /* Content Layout */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .section-title { color: var(--ryanair-blue); border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; font-size: 22px; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th { text-align: left; background: #f8f9fa; padding: 12px; color: var(--ryanair-blue); }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+
+        /* Recommendations Panel */
+        .rec-box { background: var(--ryanair-blue); color: white; padding: 30px; border-radius: 10px; }
+        .rec-box h2 { color: var(--ryanair-gold); margin-top: 0; }
+        .rec-item { margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .rec-item:last-child { border: none; }
+        .rec-title { font-weight: bold; font-size: 16px; color: var(--ryanair-gold); display: block; margin-bottom: 5px; }
+        
+        .pos-text { color: var(--pos); }
+        .neg-text { color: var(--neg); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>Strategic Analysis: Q3 FY26</h1>
+            <span class="lens-badge">Board / Strategic Perspective</span>
+        </div>
+        <div style="text-align: right; color: #666; font-size: 14px;">
+            Ryanair Holdings plc<br>
+            Student ID: X23385715
+        </div>
+    </header>
+
+    <section class="exec-summary">
+        <h2>Executive Summary</h2>
+        <p>Ryanair continues to widen its competitive moat through superior cost leadership and a "Fortress Balance Sheet." Despite a <strong>22% decrease in quarterly PAT</strong> (pre-exceptional) to €115.4M due to the absence of Boeing compensation credits, 9-month profitability remains strong at <strong>€2.65B (+37% YoY)</strong>. The strategic priority remains the transition to a debt-free model by May 2026 and leveraging 80% fuel hedging to insulate FY27 margins against geopolitical volatility.</p>
+    </section>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value">€3.21B</div>
+            <div class="kpi-trend pos-text">▲ 9% YoY</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Traffic Volume</div>
+            <div class="kpi-value">47.5M</div>
+            <div class="kpi-trend pos-text">▲ 6% YoY</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Yield (Avg. Fare)</div>
+            <div class="kpi-value">€44.00</div>
+            <div class="kpi-trend pos-text">▲ 4% YoY</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Net Cash</div>
+            <div class="kpi-value">€1.0B</div>
+            <div class="kpi-trend" style="color:#666">Zero-Debt Target</div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="chart-box">
+            <h3 class="section-title">Earnings Trends & Actuals</h3>
+            <canvas id="earningsChart"></canvas>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Actual</th>
+                        <th>Vs. Analyst Forecast</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>EPS (Quarterly)</td>
+                        <td>€0.109</td>
+                        <td class="pos-text">Beat (€0.08 Est.)</td>
+                    </tr>
+                    <tr>
+                        <td>Op. Revenue</td>
+                        <td>€3.21B</td>
+                        <td class="pos-text">In-line</td>
+                    </tr>
+                    <tr>
+                        <td>Op. Expenses*</td>
+                        <td>€3.11B</td>
+                        <td class="neg-text">Adverse (+6%)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 12px; color: #777; margin-top: 10px;">*Before exceptional items. Increase driven by higher staff and ATC route charges.</p>
+        </div>
+
+        <div>
+            <h3 class="section-title">Strategic Insights</h3>
+            <div style="margin-bottom: 20px;">
+                <strong>Positive Variance:</strong> Revenue growth (+9%) significantly outpaced traffic growth (+6%), validating the airline's resilience following the OTA (Online Travel Agent) piracy boycott. Scheduled revenue rose 10% on higher Christmas/New Year yields.
+            </div>
+            <div style="margin-bottom: 20px;">
+                <strong>Negative Variance:</strong> Marketing and distribution costs saw a 26% favorable reduction, but this was offset by a 18% spike in Route Charges and a 15% increase in maintenance costs as the fleet ages/expands.
+            </div>
+            <div>
+                <strong>The Italian Fine:</strong> The €85M provision (33% of €256M) is a strategic middle ground. While we appeal the baseless AGCM ruling, this provision protects the balance sheet from future one-off shocks.
+            </div>
+        </div>
+    </div>
+
+    <div class="rec-box">
+        <h2>Strategic Recommendations</h2>
+        <div class="rec-item">
+            <span class="rec-title">I. Capital Allocation & Debt Exit</span>
+            Utilize current cash reserves (€2.39B) to retire the final €1.2B bond in May 2026. Transitioning to a debt-free, 100% owned fleet model will provide an insurmountable interest-cost advantage over leveraged competitors.
+        </div>
+        <div class="rec-item">
+            <span class="rec-title">II. Network Churn Strategy</span>
+            Accelerate the reallocation of "scarce capacity" away from high-tax, low-incentive markets like Germany and Belgium. Prioritize growth in Morocco, Sweden, and Albania where aviation taxes are being abolished or reduced.
+        </div>
+        <div class="rec-item">
+            <span class="rec-title">III. Cost Leadership Moat</span>
+            Maintain the relentless focus on unit-cost gap expansion. With 80% of FY27 fuel hedged at $67/bbl, the Board should leverage this €500M projected saving to aggressively gain market share in Q1 and Q2 FY27.
+        </div>
+        <div class="rec-item">
+            <span class="rec-title">IV. Shareholder Returns</span>
+            Continue the €750M share buyback program. Post-bond repayment in May 2026, the Board should review the potential for a regular, progressive dividend policy to reward long-term equity holders.
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('earningsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Revenue (€B)', 'PAT Pre-Excep (€M x10)', 'Traffic (M)'],
+            datasets: [{
+                label: 'Q3 FY25',
+                data: [2.96, 1.48, 44.9],
+                backgroundColor: 'rgba(7, 53, 144, 0.4)'
+            }, {
+                label: 'Q3 FY26 (Actual)',
+                data: [3.21, 1.15, 47.5],
+                backgroundColor: '#f1c933'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                title: { display: true, text: 'Quarterly Strategic Growth (YoY)' }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
